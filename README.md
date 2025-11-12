@@ -34,11 +34,9 @@ Create a website that displays the tournament results with the following require
 ## Getting Started
 
 1. Clone this repository
-2. Explore the data files to understand the structure
-3. Choose your tech stack (e.g., HTML/CSS/JavaScript, React, Vue, Python Flask/Django, etc.)
-4. Build your website to display the results
-5. Test your implementation
-6. Submit your solution
+2. Run `python scripts/build_player_profiles.py` to generate `data/player_profiles.json` (model + prompt metadata extracted from each YAML config)
+3. Serve the project root with any static web server (e.g., `python -m http.server 8000`) and open `http://localhost:8000`
+4. Use `index.html` to explore the interactive leaderboard
 
 ## Data Preview
 
@@ -58,4 +56,3 @@ Include:
 
 ## License
 MIT License
-

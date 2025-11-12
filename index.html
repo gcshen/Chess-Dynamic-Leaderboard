@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt Game Tournament Leaderboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Prompt Game Tournament</p>
+          <h1>Dynamic Leaderboard</h1>
+          <p class="subtitle">
+            Explore standings, quickly re-rank by performance, and drill into each player's model and prompts.
+          </p>
+        </div>
+        <div class="hero__stats">
+          <div>
+            <p class="stat__value" id="player-count">0</p>
+            <p class="stat__label">Players</p>
+          </div>
+          <div>
+            <p class="stat__value" id="winrate-leaders">0</p>
+            <p class="stat__label">Win Rate ≥ 80%</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="controls">
+        <label>
+          <span>Rank players by</span>
+          <select id="sort-select">
+            <option value="rank">Final Standing</option>
+            <option value="win_rate">Win Rate</option>
+            <option value="rating_mu">Mu Rating</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Pin a player to the top</span>
+          <select id="pin-select">
+            <option value="">None</option>
+          </select>
+        </label>
+      </section>
+
+      <section id="pinned-player" class="pinned hidden">
+        <div class="section-title">
+          <h2>Pinned Player</h2>
+          <button id="clear-pin" type="button">Clear Pin</button>
+        </div>
+        <div id="pinned-container"></div>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2>Leaderboard</h2>
+          <p id="sort-label">Sorted by final standing</p>
+        </div>
+        <div id="leaderboard" class="leaderboard"></div>
+      </section>
+    </main>
+
+    <template id="player-card-template">
+      <article class="player-card">
+        <header class="player-card__header">
+          <div>
+            <p class="player-rank"></p>
+            <h3 class="player-name"></h3>
+          </div>
+          <div class="badge-row"></div>
+        </header>
+        <div class="player-card__body">
+          <div class="stat-grid">
+            <div>
+              <p class="stat__value stat-wins"></p>
+              <p class="stat__label">Wins</p>
+            </div>
+            <div>
+              <p class="stat__value stat-draws"></p>
+              <p class="stat__label">Draws</p>
+            </div>
+            <div>
+              <p class="stat__value stat-losses"></p>
+              <p class="stat__label">Losses</p>
+            </div>
+            <div>
+              <p class="stat__value stat-winrate"></p>
+              <p class="stat__label">Win Rate</p>
+            </div>
+          </div>
+
+          <div class="meta">
+            <p><strong>Mu:</strong> <span class="meta-mu"></span></p>
+            <p><strong>Sigma:</strong> <span class="meta-sigma"></span></p>
+            <p><strong>Total Games:</strong> <span class="meta-games"></span></p>
+          </div>
+        </div>
+
+        <div class="model-block">
+          <h4>Model</h4>
+          <p class="model-name"></p>
+          <dl class="model-params"></dl>
+        </div>
+
+        <details class="prompt-block">
+          <summary>View Prompts</summary>
+          <div class="prompt-group">
+            <h5>System Prompt</h5>
+            <pre class="prompt-system"></pre>
+          </div>
+          <div class="prompt-group">
+            <h5>Step-wise Prompt</h5>
+            <pre class="prompt-step"></pre>
+          </div>
+        </details>
+
+        <footer class="player-card__footer">
+          <button class="pin-button" type="button">Pin Player</button>
+        </footer>
+      </article>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
